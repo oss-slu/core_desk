@@ -5,8 +5,9 @@ export const SearchBar = ({
   onSearch,
   label = "Search by name or email",
   placeholder = "Ex: Edward Fesser",
+  initialValue = "", // new: lets a page start the box with remembered text
 }) => {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialValue); // changed from useState("")
 
   const handleChange = (value) => {
     setQuery(value);
