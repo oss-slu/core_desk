@@ -458,6 +458,7 @@ export const BillingGroupPage = () => {
                   <Badge color="blue" soft>
                     {role === "BILLING_GROUP_OPERATOR"
                       ? "Billing Group Operator"
+                      : role.charAt(0) + role.slice(1).toLowerCase()}
                     {role === "BUSINESS_MANAGER"
                       ? "Business Manager"
                       : role.charAt(0) + role.slice(1).toLowerCase()}
