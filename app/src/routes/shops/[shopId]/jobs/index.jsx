@@ -24,6 +24,7 @@ import { Price } from "#renderPrice";
 import { SearchBar } from "../../../../components/searchBar/SearchBar";
 import { TableV2 } from "tabler-react-2";
 import { formatJobId } from "../../../../util/jobId";
+import { useSessionState } from "../../../../hooks/useSessionState";
 
 export const switchStatusForBadge = (status) => {
   switch (status) {
@@ -249,23 +250,44 @@ export const Jobs = () => {
     createJob,
   } = useJobs(shopId);
 
-  // State variables for filters
-  const [statusFilter, setStatusFilter] = useState([
-    "NOT_STARTED",
-    "IN_PROGRESS",
-    "WAITING",
-    "WAITING_FOR_PICKUP",
-    "WAITING_FOR_PAYMENT",
-  ]);
-  const [startDateFilter, setStartDateFilter] = useState(null);
-  const [endDateFilter, setEndDateFilter] = useState(null);
-  const [submitterFilter, setSubmitterFilter] = useState(null);
-  const [finalizedFilter, setFinalizedFilter] = useState("false");
+  // State variables for filters (remembered for the current browser session)
+  const [statusFilter, setStatusFilter] = useSessionState(
+    `filters:${shopId}:jobs:statusFilter`,
+    [
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "WAITING",
+      "WAITING_FOR_PICKUP",
+      "WAITING_FOR_PAYMENT",
+    ],
+  );
+  const [startDateFilter, setStartDateFilter] = useSessionState(
+    `filters:${shopId}:jobs:startDateFilter`,
+    null,
+  );
+  const [endDateFilter, setEndDateFilter] = useSessionState(
+    `filters:${shopId}:jobs:endDateFilter`,
+    null,
+  );
+  const [submitterFilter, setSubmitterFilter] = useSessionState(
+    `filters:${shopId}:jobs:submitterFilter`,
+    null,
+  );
+  const [finalizedFilter, setFinalizedFilter] = useSessionState(
+    `filters:${shopId}:jobs:finalizedFilter`,
+    "false",
+  );
 
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(25);
-  const [sorting, setSorting] = useState([{ id: "createdAt", desc: true }]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [size, setSize] = useSessionState(`filters:${shopId}:jobs:size`, 25);
+  const [sorting, setSorting] = useSessionState(
+    `filters:${shopId}:jobs:sorting`,
+    [{ id: "createdAt", desc: true }],
+  );
+  const [searchTerm, setSearchTerm] = useSessionState(
+    `filters:${shopId}:jobs:searchTerm`,
+    "",
+  );
 
   const statusOptions = [
     {
@@ -687,6 +709,7 @@ export const Jobs = () => {
       >
         <H3>Filters</H3>
         <SearchBar
+          initialValue={searchTerm}
           onSearch={(value) => {
             setSearchTerm(value);
             setPage(1);

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Loading } from "#loading";
 import { shopSidenavItems } from "..";
 import { Page } from "#page";
@@ -14,10 +14,14 @@ import { MOMENT_FORMAT } from "#constants";
 import { Price } from "#renderPrice";
 import { SearchBar } from "../../../../components/searchBar/SearchBar";
 import { sortByTitle } from "../../../../util/sortByTitle";
+import { useSessionState } from "../../../../hooks/useSessionState";
 
 export const BillingGroupsPage = () => {
-  const [searchTerm, setSearchTerm] = useState("");
   const { shopId } = useParams();
+  const [searchTerm, setSearchTerm] = useSessionState(
+    `filters:${shopId}:groups:searchTerm`,
+    ""
+  );
   const navigate = useNavigate();
   const { user } = useAuth();
   const { userShop } = useShop(shopId);
@@ -89,6 +93,7 @@ export const BillingGroupsPage = () => {
       <SearchBar
         label="Search Billing Groups"
         placeholder="Ex: Materials Lab"
+        initialValue={searchTerm}
         onSearch={setSearchTerm}
       />
       <Table

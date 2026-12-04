@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import moment from "moment";
 import { SearchBar } from "../../components/searchBar/SearchBar";
 import { TableV2 } from "tabler-react-2";
+import { useSessionState } from "../../hooks/useSessionState";
 
 const { H1 } = Typography;
 
@@ -18,11 +19,14 @@ export const UsersPage = () => {
   const { user } = useAuth();
   const { users, loading: usersLoading } = useUsers();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useSessionState(
+    "filters:users:searchTerm",
+    ""
+  );
 
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(25);
-  const [sorting, setSorting] = useState([]);
+  const [size, setSize] = useSessionState("filters:users:size", 25);
+  const [sorting, setSorting] = useSessionState("filters:users:sorting", []);
   
 
   const { modal, ModalElement } = useModal({
@@ -205,6 +209,7 @@ export const UsersPage = () => {
 
       <Util.Spacer size={2} />
       <SearchBar
+        initialValue={searchTerm}
         onSearch={(value) => {
           setSearchTerm(value);
           setPage(1);

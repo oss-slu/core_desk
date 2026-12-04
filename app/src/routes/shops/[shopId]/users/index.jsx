@@ -15,6 +15,7 @@ import { Button } from "#button";
 import { useModal } from "#modal";
 import { useBulkTopup } from "../../../../hooks/useBulkTopup";
 import { useUsers } from "../../../../hooks/useUsers";
+import { useSessionState } from "../../../../hooks/useSessionState";
 const { H1 } = Typography;
 
 const switchAccountTypeForBadge = (type) => {
@@ -86,9 +87,15 @@ export const ShopUsersPage = () => {
   const { inviteUser, ModalElement } = useUsers(shopId);
 
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(25);
-  const [sorting, setSorting] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [size, setSize] = useSessionState(`filters:${shopId}:users:size`, 25);
+  const [sorting, setSorting] = useSessionState(
+    `filters:${shopId}:users:sorting`,
+    []
+  );
+  const [searchTerm, setSearchTerm] = useSessionState(
+    `filters:${shopId}:users:searchTerm`,
+    ""
+  );
   const { bulkTopup, opLoading } = useBulkTopup(shopId);
   const { modal: openBulkTopup, ModalElement: BulkTopupModal } = useModal({
     title: "Top up all users",
@@ -253,6 +260,7 @@ export const ShopUsersPage = () => {
       </Util.Row>
       <Util.Spacer size={2} />
       <SearchBar
+        initialValue={searchTerm}
         onSearch={(value) => {
           setSearchTerm(value);
           setPage(1);
