@@ -1,5 +1,7 @@
 # Community Strategy
 
+Last updated/reviewed: 4 Dec. 2026
+
 **BLUF**
 
 Our community strategy focuses on supporting two groups: Core Facility users and SLU OSS contributors. With ~170 total users, ~30 weekly active users, and four active developers, the community is small but growing. The strategy aims to strengthen user feedback loops, support contributors through improved tooling and docs, and create a sustainable environment where both groups can shape the tool’s future.
