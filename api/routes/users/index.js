@@ -1,7 +1,6 @@
 import { LogType } from "#prisma-client";
 import { prisma } from "#prisma";
 import { verifyAuth } from "#verifyAuth";
-import fs from "fs";
 
 export const get = [
   verifyAuth,
@@ -38,14 +37,10 @@ export const get = [
         // skip: req.query.offset ? parseInt(req.query.offset) : 0,
       });
 
-      fs.writeFileSync("users.json", JSON.stringify(users));
-
-
       users = users.map((user) => {
         const fullName = `${user.firstName} ${user.lastName}`;
         const lastLoginDate = user.logs[0]?.createdAt;
         const hasPassword = !!user.password;
-
 
         delete user.password;
 
@@ -62,7 +57,6 @@ export const get = [
           logs: undefined,
         };
       });
-      fs.writeFileSync("mapped-users.json", JSON.stringify(users));
 
       // Remove undefined values
       users = users.map((user) =>
@@ -70,19 +64,8 @@ export const get = [
           Object.entries(user).filter(([, v]) => v !== undefined)
         )
       );
-      fs.writeFileSync("filtered-users.json", JSON.stringify(users));
 
       const count = await prisma.user.count();
-
-      const response = {
-        users,
-        meta: {
-          total: count,
-          count: users.length,
-          offset: req.query.offset ? parseInt(req.query.offset) : 0,
-        },
-      };
-      fs.writeFileSync("response.json", JSON.stringify(response));
 
       return res.json({
         users,
